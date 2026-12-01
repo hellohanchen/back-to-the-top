@@ -1,56 +1,69 @@
 {
-  "title": "The Wheel \u00b7 Nov 23\u201329",
-  "source": "Operator-provided Top Shot screenshot, 2026-11-24",
+  "title": "The Wheel · Nov 30–Dec 6",
+  "source": "Operator-provided Top Shot screenshot, 2026-12-01",
   "qualification": "Lock a Top Shot Debut, Rare, Legendary or Ultimate Moment. Moment eligibility is not yet automatically checked.",
   "slots": [
     {
       "id": "mon",
-      "label": "Monday \u00b7 Rebounds + assists",
+      "label": "Monday · Threes",
       "dates": [
-        "2026-11-23"
+        "2026-11-30"
       ],
-      "metric": "AR",
-      "officialPlayers": [],
+      "metric": "3PM",
+      "officialPlayers": [
+        "Coby White",
+        "Julian Champagnie"
+      ],
       "expectedQualifiers": 1
     },
     {
       "id": "tue",
-      "label": "Tuesday \u00b7 Free throws made",
+      "label": "Tuesday · Points + rebounds + assists",
       "dates": [
-        "2026-11-24"
+        "2026-12-01"
       ],
-      "metric": "FTM",
+      "metric": "PRA",
       "officialPlayers": [],
       "expectedQualifiers": 1
     },
     {
       "id": "wed",
-      "label": "Wednesday \u00b7 Steals + blocks",
+      "label": "Wednesday · Points",
       "dates": [
-        "2026-11-25"
+        "2026-12-02"
       ],
-      "metric": "SB",
+      "metric": "PTS",
       "officialPlayers": [],
       "expectedQualifiers": 1
     },
     {
-      "id": "fri",
-      "label": "Friday \u00b7 Blocks",
+      "id": "thu",
+      "label": "Thursday · Blocks",
       "dates": [
-        "2026-11-27"
+        "2026-12-03"
       ],
       "metric": "BLK",
       "officialPlayers": [],
       "expectedQualifiers": 1
     },
     {
-      "id": "weekend",
-      "label": "Weekend \u00b7 Points + rebounds + assists",
+      "id": "fri",
+      "label": "Friday · Assists",
       "dates": [
-        "2026-11-28",
-        "2026-11-29"
+        "2026-12-04"
       ],
-      "metric": "PRA",
+      "metric": "AST",
+      "officialPlayers": [],
+      "expectedQualifiers": 1
+    },
+    {
+      "id": "weekend",
+      "label": "Weekend · Plus-minus",
+      "dates": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "metric": "PMP",
       "officialPlayers": [],
       "expectedQualifiers": 1,
       "provisional": true

@@ -9,7 +9,7 @@ import time
 METRICS = {'STL': ('steals',), 'PRA': ('points','reboundsTotal','assists'),
            'FGM': ('fieldGoalsMade',), 'PTS': ('points',), 'PMP': ('plusMinusPoints',),
            'AR': ('assists','reboundsTotal'), 'AST': ('assists',), 'FTM': ('freeThrowsMade',),
-           'SB': ('steals','blocks'), 'BLK': ('blocks',)}
+           'SB': ('steals','blocks'), 'BLK': ('blocks',), '3PM': ('threePointersMade',)}
 
 
 def rank(games, metric):

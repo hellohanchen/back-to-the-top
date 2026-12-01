@@ -72,3 +72,11 @@ class ChallengeTests(unittest.TestCase):
         self.assertEqual(rank([g],'BLK')[0]['playerId'],2)
         self.assertEqual(rank([g],'BLK')[0]['value'],4)
         self.assertEqual(rank([g],'AR')[0]['value'],7)
+
+    def test_threes_rank_makes_not_attempts_and_keep_ties(self):
+        g=game()
+        g['homeTeam']['players'][0]['statistics'].update(threePointersMade=7,threePointersAttempted=8)
+        g['awayTeam']['players'][0]['statistics'].update(threePointersMade=6,threePointersAttempted=15)
+        rows=rank([g],'3PM');self.assertEqual(rows[0]['playerId'],1);self.assertEqual(rows[0]['value'],7)
+        g['awayTeam']['players'][0]['statistics']['threePointersMade']=7
+        self.assertEqual([r['rank'] for r in rank([g],'3PM')],[1,1])
