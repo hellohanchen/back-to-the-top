@@ -98,6 +98,7 @@ def main():
             command('/usr/bin/python3', 'collector/scan.py', '--workers', '16', '--latest-first', timeout=10800)
             command('/usr/bin/python3', '-m', 'collector.market_share', timeout=10800)
             command('/usr/bin/python3', '-m', 'collector.player_names', timeout=3600)
+        command('/usr/bin/python3', '-m', 'collector.fastbreak', timeout=600)
         command('/usr/bin/python3', '-m', 'collector.validate_snapshot', target)
         command('git', 'add', 'public/data')
         if command('git', 'diff', '--cached', '--name-only').strip():

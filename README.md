@@ -66,3 +66,7 @@ statistical leaders (including ties) 24 hours after their last game ends. Comple
 uses NBA start time plus reported duration, falling back to the first observed Final
 when duration is unavailable. Explicit official player lists take priority; automatic
 confirmation is labeled separately and does not verify Moment eligibility.
+
+### Fastbreak lineups
+
+`python3 -m collector.fastbreak` fetches the official public GameEngine SearchRuns and SearchContests endpoints, paginates the complete schedule, and includes only NBA Classic. The existing daily local settlement runner invokes it before validation/publication. `public/data/fastbreak.json` retains source, fetch time, contest IDs, status, and date basis; dataset rebuilds join it into each day. Final contests use totalEntries by New York contest lock date. A confirmed off day is zero; an unsettled contest is null. Failed or incomplete requests abort before replacing the saved snapshot and cause the existing daily runner to retry. These off-chain lineup counts are not unique accounts and are never included in the on-chain active-address union. Pro, WNBA and Historic are excluded.

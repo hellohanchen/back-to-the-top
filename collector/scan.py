@@ -323,6 +323,11 @@ def build_dataset(output, now=None):
             sale['playerName'] = names[sale['momentId']]
         if sale and sale['momentId'] in details:
             sale.update(details[sale['momentId']])
+    fastbreak_path = output/'fastbreak.json'
+    fastbreak = json.loads(fastbreak_path.read_text()) if fastbreak_path.exists() else {}
+    for row in rows:
+        if row['date'] in fastbreak.get('days', {}):
+            row['fastbreak'] = fastbreak['days'][row['date']]
     complete = [r for r in rows if r['status'] == 'complete']
     payload = {'schemaVersion': 1, 'title': 'Back to the Top', 'timezone': 'EST (UTC−05:00)',
                'startDate': str(START), 'throughDate': str(yesterday), 'generatedAt': now.isoformat(),
