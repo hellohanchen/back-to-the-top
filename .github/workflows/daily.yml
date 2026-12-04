@@ -10,7 +10,7 @@ concurrency:
   group: daily-market-data
   cancel-in-progress: false
 jobs:
-  publish:
+  validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -22,6 +22,15 @@ jobs:
           python-version: '3.12'
       - name: Validate committed snapshot without upstream requests
         run: python3 -m collector.validate_snapshot
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Publish and verify hosted dataset
         env:
           SITE_URL: https://back-to-the-top-han.han110656.chatgpt.site
@@ -30,7 +39,7 @@ jobs:
         run: python3 scripts/publish-data.py
 
   pages:
-    needs: publish
+    needs: validate
     permissions:
       contents: read
       pages: write
@@ -38,7 +47,7 @@ jobs:
     uses: ./.github/workflows/pages.yml
 
   cloudflare:
-    needs: publish
+    needs: validate
     permissions:
       contents: read
     uses: ./.github/workflows/cloudflare.yml
