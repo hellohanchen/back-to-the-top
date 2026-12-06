@@ -89,7 +89,8 @@ def main():
                 command('git', 'rebase', '--abort')
                 raise
             command('git', 'push', 'origin', 'HEAD:main')
-            command('git', 'fetch', 'origin', 'main')
+            log.info('Pushed recovered dataset; waiting for push-triggered publication')
+            return
         # Only this isolated checkout is disposable; .cache remains persistent.
         command('git', 'reset', '--hard', 'origin/main')
         snapshot = json.loads((CHECKOUT / 'public/data/daily.json').read_text())
@@ -98,13 +99,14 @@ def main():
             command('/usr/bin/python3', 'collector/scan.py', '--workers', '16', '--latest-first', timeout=10800)
             command('/usr/bin/python3', '-m', 'collector.market_share', timeout=10800)
             command('/usr/bin/python3', '-m', 'collector.player_names', timeout=3600)
-        command('/usr/bin/python3', '-m', 'collector.fastbreak', timeout=600)
+            command('/usr/bin/python3', '-m', 'collector.fastbreak', timeout=600)
         command('/usr/bin/python3', '-m', 'collector.validate_snapshot', target)
         command('git', 'add', 'public/data')
         if command('git', 'diff', '--cached', '--name-only').strip():
             command('git', 'commit', '-m', 'data: collect and enrich completed EST days locally')
             command('git', 'push', 'origin', 'HEAD:main')
-            log.info('Pushed validated local dataset through %s', target)
+            log.info('Pushed validated local dataset through %s; waiting for push-triggered publication', target)
+            return
         snapshot = json.loads((CHECKOUT / 'public/data/daily.json').read_text())
         if mirrors_match(snapshot):
             save_state({'publishedDate': target})
