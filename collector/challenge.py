@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import time
 
-METRICS = {'STL': ('steals',), 'PRA': ('points','reboundsTotal','assists'),
+METRICS = {'REB': ('reboundsTotal',), 'STL': ('steals',), 'PRA': ('points','reboundsTotal','assists'),
            'FGM': ('fieldGoalsMade',), 'PTS': ('points',), 'PMP': ('plusMinusPoints',),
            'AR': ('assists','reboundsTotal'), 'AST': ('assists',), 'FTM': ('freeThrowsMade',),
            'SB': ('steals','blocks'), 'BLK': ('blocks',), '3PM': ('threePointersMade',)}

@@ -1,69 +1,56 @@
 {
-  "title": "The Wheel · Nov 30–Dec 6",
-  "source": "Operator-provided Top Shot screenshot, 2026-12-01",
-  "qualification": "Lock a Top Shot Debut, Rare, Legendary or Ultimate Moment. Moment eligibility is not yet automatically checked.",
+  "title": "NBA Players of the Week Pack: Week 7 · Dec 7–13",
+  "source": "Operator-provided Top Shot screenshot, 2026-12-09",
+  "qualification": "Lock a Top Shot Debut, Rare, Legendary or Ultimate Moment. Fill all 5 slots to earn Franz Wagner and Alperen Şengün. Moment eligibility is not yet automatically checked.",
   "slots": [
     {
       "id": "mon",
-      "label": "Monday · Threes",
+      "label": "Monday · Rebounds",
       "dates": [
-        "2026-11-30"
+        "2026-12-07"
       ],
-      "metric": "3PM",
-      "officialPlayers": [
-        "Coby White",
-        "Julian Champagnie"
-      ],
-      "expectedQualifiers": 1
-    },
-    {
-      "id": "tue",
-      "label": "Tuesday · Points + rebounds + assists",
-      "dates": [
-        "2026-12-01"
-      ],
-      "metric": "PRA",
+      "metric": "REB",
       "officialPlayers": [],
       "expectedQualifiers": 1
     },
     {
-      "id": "wed",
-      "label": "Wednesday · Points",
+      "id": "tue",
+      "label": "Tuesday · Steals",
       "dates": [
-        "2026-12-02"
+        "2026-12-08"
+      ],
+      "metric": "STL",
+      "officialPlayers": [],
+      "expectedQualifiers": 1
+    },
+    {
+      "id": "thu",
+      "label": "Thursday · Points",
+      "dates": [
+        "2026-12-10"
       ],
       "metric": "PTS",
       "officialPlayers": [],
       "expectedQualifiers": 1
     },
     {
-      "id": "thu",
-      "label": "Thursday · Blocks",
-      "dates": [
-        "2026-12-03"
-      ],
-      "metric": "BLK",
-      "officialPlayers": [],
-      "expectedQualifiers": 1
-    },
-    {
       "id": "fri",
-      "label": "Friday · Assists",
+      "label": "Friday · Threes",
       "dates": [
-        "2026-12-04"
+        "2026-12-11"
       ],
-      "metric": "AST",
+      "metric": "3PM",
       "officialPlayers": [],
       "expectedQualifiers": 1
     },
     {
       "id": "weekend",
-      "label": "Weekend · Plus-minus",
+      "label": "Weekend · Assists",
       "dates": [
-        "2026-12-05",
-        "2026-12-06"
+        "2026-12-12",
+        "2026-12-13"
       ],
-      "metric": "PMP",
+      "metric": "AST",
       "officialPlayers": [],
       "expectedQualifiers": 1,
       "provisional": true

@@ -80,3 +80,12 @@ class ChallengeTests(unittest.TestCase):
         rows=rank([g],'3PM');self.assertEqual(rows[0]['playerId'],1);self.assertEqual(rows[0]['value'],7)
         g['awayTeam']['players'][0]['statistics']['threePointersMade']=7
         self.assertEqual([r['rank'] for r in rank([g],'3PM')],[1,1])
+
+    def test_rebounds_use_total_not_points_and_keep_ties(self):
+        g=game()
+        g['homeTeam']['players'][0]['statistics'].update(points=40,reboundsTotal=8)
+        g['awayTeam']['players'][0]['statistics'].update(points=2,reboundsTotal=17)
+        rows=rank([g],'REB')
+        self.assertEqual((rows[0]['playerId'],rows[0]['value']),(2,17))
+        g['homeTeam']['players'][0]['statistics']['reboundsTotal']=17
+        self.assertEqual([r['rank'] for r in rank([g],'REB')],[1,1])
