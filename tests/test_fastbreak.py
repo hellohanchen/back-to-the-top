@@ -12,7 +12,7 @@ class FastbreakTests(unittest.TestCase):
                                   dict(id='b', runId='pro', league='nba', locksAt='2026-12-03T03:30:00Z', totalEntries='900', status='CONTEST_STATUS_FINAL')], date(2026,12,1), date(2026,12,2))
         self.assertEqual(rows['2026-12-02']['lineups'], 1969)
         self.assertEqual(rows['2026-12-01']['status'], 'no-contest')
-        self.assertEqual(rows['2026-12-01']['lineups'], 0)
+        self.assertIsNone(rows['2026-12-01']['lineups'])
 
     def test_unsettled_counts_are_recorded_as_pending(self):
         for status in ['CONTEST_STATUS_OPEN', 'CONTEST_STATUS_LOCKED']:

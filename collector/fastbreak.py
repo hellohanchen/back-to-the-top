@@ -65,7 +65,7 @@ def daily_counts(runs, contests, start, end):
         day = str(start + timedelta(days=i))
         entries = by_day.get(day, [])
         final = all(c[2] for c in entries)
-        rows[day] = {'lineups': sum(c[1] for c in entries),
+        rows[day] = {'lineups': sum(c[1] for c in entries) if entries else None,
                      'status': ('final' if entries else 'no-contest') if final else 'pending',
                      'contestIds': [c[0] for c in entries]}
     return rows
