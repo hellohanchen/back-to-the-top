@@ -13,6 +13,14 @@ export function validateData(data) {
     if(day.status==='complete'){
       complete++;
       for(const key of ['active','buyers','sellers','locked','unlocked'])if(!Number.isFinite(day[key])||day[key]<0)return false;
+      if(day.cohorts){
+        const c=day.cohorts, counts=c.counts;
+        if(!counts||Object.keys(counts).sort().join(',')!=='new,other,returning,unknown')return false;
+        if(Object.values(counts).some(v=>!Number.isInteger(v)||v<0)||c.active!==day.active||Object.values(counts).reduce((a,b)=>a+b,0)!==day.active)return false;
+        if(!Number.isInteger(c.estimatedReturning)||c.estimatedReturning<0||c.estimatedReturning>counts.returning)return false;
+        if(c.new!==(counts.unknown?null:counts.new)||c.returning180d!==(counts.unknown?null:counts.returning))return false;
+        for(const [key,value] of Object.entries(counts))if(c.shares?.[key]!==(day.active?value/day.active*100:null))return false;
+      }
       if(day.marketShare){
         const share=day.marketShare;
         if(share.version!==1||share.denominator!=='moments-usd-all-channels'||share.volume!==day.moments?.volume||share.sales!==day.moments?.sales)return false;

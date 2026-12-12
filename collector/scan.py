@@ -167,7 +167,9 @@ class Flow:
             payments = dict(pool.map(payment_events, sorted({e['tx'] for e in unresolved})))
         for event in unresolved:
             event['data']['resolvedPaymentVaultType'] = resolve_offer_currency(event, payments[event['tx']])
-        summary = aggregate(events, auth)
+        activity = {}
+        summary = aggregate(events, auth, activity=activity)
+        summary["_activity"] = activity
         summary.update(date=day.isoformat(), status='complete', startHeight=low, endHeight=upper,
                        collectedAt=datetime.now(timezone.utc).isoformat())
         return summary
@@ -196,7 +198,7 @@ def asset_for(event):
         return 'packs'
     return TYPES.get(event['data'].get('nftType'), 'moments')
 
-def aggregate(events, authorizers=None):
+def aggregate(events, authorizers=None, activity=None):
     authorizers = authorizers or {}
     unique = {(e['tx'], e['index']): e for e in events}
     events = sorted(unique.values(), key=lambda e: (e['ts'], e['tx'], e['index']))
@@ -210,6 +212,11 @@ def aggregate(events, authorizers=None):
             addr = addr.lower()
             sets[asset][role].add(addr)
             sets[asset]['active'].add(addr)
+            if activity is not None:
+                ts = event['ts']
+                previous = activity.setdefault(addr, [ts, ts])
+                previous[0] = min(previous[0], ts, key=parse_time)
+                previous[1] = max(previous[1], ts, key=parse_time)
     for event in events:
         k, f, a = event['kind'], event['data'], asset_for(event)
         activity_counts[a][k] = activity_counts[a].get(k, 0) + 1
@@ -328,9 +335,16 @@ def build_dataset(output, now=None):
     for row in rows:
         if row['date'] in fastbreak.get('days', {}):
             row['fastbreak'] = fastbreak['days'][row['date']]
+    cohort_path = output/'cohorts.json'
+    cohorts = json.loads(cohort_path.read_text()) if cohort_path.exists() else {}
+    for row in rows:
+        cohort = cohorts.get('days', {}).get(row['date'])
+        if cohort and row.get('status') == 'complete' and cohort['active'] == row['active']:
+            row['cohorts'] = cohort
     complete = [r for r in rows if r['status'] == 'complete']
     payload = {'schemaVersion': 1, 'title': 'Back to the Top', 'timezone': 'EST (UTC−05:00)',
                'startDate': str(START), 'throughDate': str(yesterday), 'generatedAt': now.isoformat(),
+               'cohortCoverage': cohorts.get('coverage'),
                'completedDays': len(complete), 'totalDays': len(rows),
                'latestCompleteDate': complete[-1]['date'] if complete else None,
                'marketShareCoverage': {
@@ -388,6 +402,8 @@ def main():
         for future in as_completed(futures):
             day = futures[future]
             summary = future.result()
+            activity = summary.pop('_activity')
+            atomic_json(args.output/'activity'/f'{day}.json', {'date': str(day), 'scope': summary['activityScope'], 'addresses': activity})
             atomic_json(args.output/'days'/f'{day}.json', summary)
             print(f'{day}: moments ${summary["moments"]["volume"]:,.2f}, packs ${summary["packs"]["volume"]:,.2f}', flush=True)
             build_dataset(args.output)

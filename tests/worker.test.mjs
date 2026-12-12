@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 const bundle=await build({entryPoints:['worker/index.js'],bundle:true,write:false,format:'esm',define:{__ASSETS__:JSON.stringify({'/logo.png':{type:'image/png',binary:true,body:Buffer.from([137,80,78,71,0,255]).toString('base64')}})}});
@@ -43,4 +44,16 @@ test('published revenue groups reconcile and cannot omit unknown sales',async()=
   day.marketShare.sets[0].volume+=1;
   assert.equal((await worker.fetch(request(data),env)).status,400);
  }
+});
+
+test('cohorts cannot turn unknown history into exact new counts',async()=>{
+ const data=JSON.parse(await readFile(new URL('../public/data/daily.json',import.meta.url),'utf8'));
+ const day=data.days.find(d=>d.status==='complete');
+ day.cohorts={active:day.active,estimatedReturning:0,counts:{new:0,returning:0,other:0,unknown:day.active},new:null,returning180d:null,shares:{new:0,returning:0,other:0,unknown:100}};
+ const env={DATA_WRITE_KEY:'secret',BUCKET:store()};
+ assert.equal((await worker.fetch(request(data),env)).status,200);
+ day.cohorts.estimatedReturning=1;assert.equal((await worker.fetch(request(data),env)).status,400);
+ day.cohorts.estimatedReturning=0;
+ day.cohorts.new=0;assert.equal((await worker.fetch(request(data),env)).status,400);
+ day.cohorts.new=null;day.cohorts.counts.other=1;assert.equal((await worker.fetch(request(data),env)).status,400);
 });

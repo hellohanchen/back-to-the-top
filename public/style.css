@@ -26,3 +26,4 @@ footer a{color:inherit;text-underline-offset:3px}footer a:hover{color:#e6e8eb}
 .share-context{font-size:11px;color:#8591a3;margin:4px 0 12px}#players-chart{height:400px}
 
 .moment-serial{white-space:nowrap;color:#8a94a4;font-variant-numeric:tabular-nums}
+.cohort-section{margin-top:28px}.cohort-section .share-context{font-size:14px;line-height:1.6;white-space:normal;margin:12px 16px}.cohort-section table{min-width:680px}.cohort-section th,.cohort-section td{padding:10px;text-align:right}.cohort-section th:first-child,.cohort-section td:first-child{text-align:left}

@@ -15,6 +15,22 @@ def validate(data, target=None):
         if row['date'] != str(expected) or row['status'] != 'complete':
             raise ValueError('Missing or incomplete day: ' + str(expected))
         expected += timedelta(days=1)
+        cohort = row.get('cohorts')
+        if cohort is not None:
+            counts = cohort['counts']
+            if set(counts) != {'new', 'returning', 'other', 'unknown'} or any(type(v) is not int or v < 0 for v in counts.values()):
+                raise ValueError('Invalid address cohort counts')
+            if cohort['active'] != row['active'] or sum(counts.values()) != row['active']:
+                raise ValueError('Address cohorts do not reconcile')
+            if type(cohort.get('estimatedReturning')) is not int or not 0 <= cohort['estimatedReturning'] <= counts['returning']:
+                raise ValueError('Invalid estimated returning count')
+            for field, key in [('new', 'new'), ('returning180d', 'returning')]:
+                if cohort[field] != (None if counts['unknown'] else counts[key]):
+                    raise ValueError('Incomplete history presented as an exact cohort total')
+            for key, value in counts.items():
+                expected_share = value / row['active'] * 100 if row['active'] else None
+                if cohort['shares'][key] != expected_share:
+                    raise ValueError('Address cohort shares do not reconcile')
         market = row['marketShare']
         moments = row['moments']
         if market['version'] != 1 or market['sales'] != moments['sales'] or Decimal(str(market['volume'])) != Decimal(str(moments['volume'])):
