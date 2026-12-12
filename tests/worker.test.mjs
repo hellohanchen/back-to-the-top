@@ -49,7 +49,7 @@ test('published revenue groups reconcile and cannot omit unknown sales',async()=
 test('cohorts cannot turn unknown history into exact new counts',async()=>{
  const data=JSON.parse(await readFile(new URL('../public/data/daily.json',import.meta.url),'utf8'));
  const day=data.days.find(d=>d.status==='complete');
- day.cohorts={active:day.active,estimatedReturning:0,counts:{new:0,returning:0,other:0,unknown:day.active},new:null,returning180d:null,shares:{new:0,returning:0,other:0,unknown:100}};
+ day.cohorts={active:day.active,estimatedReturning:0,counts:{new:0,returning:0,other:0,unknown:day.active},new:null,returning60d:null,shares:{new:0,returning:0,other:0,unknown:100}};
  const env={DATA_WRITE_KEY:'secret',BUCKET:store()};
  assert.equal((await worker.fetch(request(data),env)).status,200);
  day.cohorts.estimatedReturning=1;assert.equal((await worker.fetch(request(data),env)).status,400);

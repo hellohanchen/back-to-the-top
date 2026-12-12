@@ -8,7 +8,7 @@ from pathlib import Path
 from .scan import Flow, EVENTS, aggregate, atomic_json, build_dataset, needs_signer, parse_time, day_bounds, EST
 
 SCOPE = 'monitored-topshot-events-v2'
-WINDOW = timedelta(days=180)
+WINDOW = timedelta(days=60)
 
 
 def classify(records, previous, continuous_from, lifetime_complete=False, covered_days=None):
@@ -44,7 +44,7 @@ def classify(records, previous, continuous_from, lifetime_complete=False, covere
     total = len(records)
     return {'active': total, 'counts': counts, 'estimatedReturning': estimated,
             'new': counts['new'] if not counts['unknown'] else None,
-            'returning180d': counts['returning'] if not counts['unknown'] else None,
+            'returning60d': counts['returning'] if not counts['unknown'] else None,
             'shares': {key: value / total * 100 if total else None for key, value in counts.items()}}
 
 
@@ -100,7 +100,7 @@ def rebuild(output):
         first_day = first_day or current
     payload = {'version': 1, 'coverage': {'scope': SCOPE, 'historyStart': str(first_day) if first_day else None,
         'historyThrough': str(last_day) if last_day else None, 'lifetimeComplete': False,
-        'returningAfterDays': 180, 'maxMissingDaysForEstimatedReturn': 7, 'comparison': 'strictly-greater-than-180-times-24-hours',
+        'returningAfterDays': 60, 'maxMissingDaysForEstimatedReturn': 7, 'comparison': 'strictly-greater-than-60-times-24-hours',
         'completedDays': len(results),
         'limitations': ['Earlier Top Shot history is not indexed. Unseen addresses are unknown, not new.',
                        'Returning counts require observed previous activity; up to seven missing intervening days are tolerated and explicitly marked as estimated.',

@@ -24,7 +24,7 @@ def validate(data, target=None):
                 raise ValueError('Address cohorts do not reconcile')
             if type(cohort.get('estimatedReturning')) is not int or not 0 <= cohort['estimatedReturning'] <= counts['returning']:
                 raise ValueError('Invalid estimated returning count')
-            for field, key in [('new', 'new'), ('returning180d', 'returning')]:
+            for field, key in [('new', 'new'), ('returning60d', 'returning')]:
                 if cohort[field] != (None if counts['unknown'] else counts[key]):
                     raise ValueError('Incomplete history presented as an exact cohort total')
             for key, value in counts.items():

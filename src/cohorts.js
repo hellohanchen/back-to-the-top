@@ -1,5 +1,5 @@
 export function cohortSeries(days) {
-  return [['New addresses','new'],['180d returning','returning180d'],['Recently active','other'],['Unknown history','unknown']].map(([name,key])=>({
+  return [['New addresses','new'],['60d returning','returning60d'],['Recently active','other'],['Unknown history','unknown']].map(([name,key])=>({
     name,type:'line',data:days.map(d=>d.status!=='complete'||!d.cohorts?null:
       key==='other'||key==='unknown'?d.cohorts.counts[key]:d.cohorts[key])
   }));

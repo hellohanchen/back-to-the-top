@@ -57,7 +57,7 @@ function renderCohorts(){
  const body=$('cohort-rows');body.replaceChildren();
  for(const day of [...visible].reverse()){
   const c=day.cohorts,row=document.createElement('tr');
-  const cells=[day.date,c?format(c.active):'Pending',c?cohortCell(c.new,c.active):'Pending',c?cohortCell(c.returning180d,c.active)+(c.estimatedReturning?` · ${format(c.estimatedReturning)} estimated`:''):'Pending',c?cohortCell(c.counts.other,c.active):'Pending',c?cohortCell(c.counts.unknown,c.active):'Pending'];
+  const cells=[day.date,c?format(c.active):'Pending',c?cohortCell(c.new,c.active):'Pending',c?cohortCell(c.returning60d,c.active)+(c.estimatedReturning?` · ${format(c.estimatedReturning)} estimated`:''):'Pending',c?cohortCell(c.counts.other,c.active):'Pending',c?cohortCell(c.counts.unknown,c.active):'Pending'];
   for(const value of cells){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}body.append(row);
  }
 }

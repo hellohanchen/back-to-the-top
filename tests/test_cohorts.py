@@ -13,16 +13,16 @@ class CohortTests(unittest.TestCase):
         r=classify({'0xaa':['2026-10-01T05:00:00Z']*2},{},datetime(2026,10,1,tzinfo=UTC))
         self.assertEqual(r['counts']['unknown'],1)
         self.assertIsNone(r['new'])
-        self.assertIsNone(r['returning180d'])
+        self.assertIsNone(r['returning60d'])
 
-    def test_strict_180_boundary_and_once_per_day(self):
+    def test_strict_60_boundary_and_once_per_day(self):
         previous={'0xaa':'2026-01-01T05:00:00Z','0xbb':'2026-01-01T04:59:59Z'}
-        records={a:['2026-06-30T05:00:00Z','2026-06-30T23:00:00Z'] for a in previous}
+        records={a:['2026-03-02T05:00:00Z','2026-03-02T23:00:00Z'] for a in previous}
         r=classify(records,previous,datetime(2026,1,1,tzinfo=UTC))
         self.assertEqual(r['counts'],dict(new=0,returning=1,other=1,unknown=0))
         self.assertEqual(r['shares']['returning'],50)
-        self.assertEqual(previous['0xbb'],'2026-06-30T23:00:00Z')
-        r=classify({'0xbb':['2026-07-01T05:00:00Z']*2},previous,datetime(2026,1,1,tzinfo=UTC))
+        self.assertEqual(previous['0xbb'],'2026-03-02T23:00:00Z')
+        r=classify({'0xbb':['2026-03-03T05:00:00Z']*2},previous,datetime(2026,1,1,tzinfo=UTC))
         self.assertEqual(r['counts']['other'],1)
 
     def test_no_coverage_evidence_cannot_prove_return_but_recent_evidence_survives(self):
@@ -64,7 +64,7 @@ class CohortTests(unittest.TestCase):
                 atomic_json(out/'days'/f'{day}.json',dict(date=day,status='complete',active=1))
                 atomic_json(out/'activity'/f'{day}.json',dict(date=day,scope='monitored-topshot-events-v2',addresses={'0xaa':[day+'T05:00:00Z']*2}))
             result=rebuild(out)['days']['2026-10-02']
-            self.assertIsNone(result['returning180d'])
+            self.assertIsNone(result['returning60d'])
             self.assertEqual(result['counts']['unknown'],1)
 
     def test_daily_retry_does_not_create_timestamp_only_commit(self):
@@ -90,9 +90,9 @@ class CohortTests(unittest.TestCase):
         previous={'0xaa':'2026-01-01T05:00:00Z'}
         records={'0xaa':['2026-07-20T05:00:00Z']*2}
         r=classify(records,dict(previous),datetime(2026,6,9,tzinfo=UTC),covered_days=covered)
-        self.assertEqual(r['returning180d'],1)
+        self.assertEqual(r['returning60d'],1)
         self.assertEqual(r['estimatedReturning'],1)
         covered.remove(date(2026,6,8))
         r=classify(records,dict(previous),datetime(2026,6,9,tzinfo=UTC),covered_days=covered)
-        self.assertIsNone(r['returning180d'])
+        self.assertIsNone(r['returning60d'])
         self.assertEqual(r['estimatedReturning'],0)
